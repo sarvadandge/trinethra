@@ -21,13 +21,13 @@ A full-stack web application that uses local LLMs (Ollama) to analyze supervisor
 ### Architecture
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                    TRINETHRA ARCHITECTURE                    │
-├─────────────────────────────────────────────────────────────┤
-│                                                               │
-│  FRONTEND (Next.js + Tailwind + shadcn/ui)                  │
+┌────────────────────────────────────────────────────────────┐
+│                    TRINETHRA ARCHITECTURE                  │
+├────────────────────────────────────────────────────────────┤
+│                                                            │
+│  FRONTEND (Next.js + Tailwind + shadcn/ui)                 │
 │  ┌──────────────────────────────────────────────────────┐  │
-│  │  • Transcript input (textarea)                        │  │
+│  │  • Transcript input (textarea)                       │  │
 │  │  • Score display (1-10 with color coding)            │  │
 │  │  • Evidence cards (extracted quotes)                 │  │
 │  │  • Gap analysis (dimension coverage)                 │  │
@@ -35,12 +35,12 @@ A full-stack web application that uses local LLMs (Ollama) to analyze supervisor
 │  │  • Bias flags (presence, halo, etc.)                 │  │
 │  │  Port: localhost:3000                                │  │
 │  └──────────────────────────────────────────────────────┘  │
-│                           ↓                                   │
-│                    HTTP REST API                             │
-│                   POST /api/analyze                          │
-│                   GET  /api/status                           │
-│                           ↓                                   │
-│  BACKEND (Python + FastAPI)                                 │
+│                           ↓                                │
+│                    HTTP REST API                           │
+│                   POST /api/analyze                        │
+│                   GET  /api/status                         │
+│                           ↓                                │
+│  BACKEND (Python + FastAPI)                                │
 │  ┌──────────────────────────────────────────────────────┐  │
 │  │  • Input validation & cleaning                       │  │
 │  │  • LLM prompt engineering                            │  │
@@ -49,19 +49,19 @@ A full-stack web application that uses local LLMs (Ollama) to analyze supervisor
 │  │  • Bias detection                                    │  │
 │  │  Port: localhost:8000                                │  │
 │  └──────────────────────────────────────────────────────┘  │
-│                           ↓                                   │
-│                    HTTP POST Request                         │
-│                  (prompt + transcript)                       │
-│                           ↓                                   │
-│  LOCAL LLM (Ollama)                                         │
+│                           ↓                                │
+│                    HTTP POST Request                       │
+│                  (prompt + transcript)                     │
+│                           ↓                                │
+│  LOCAL LLM (Ollama)                                        │
 │  ┌──────────────────────────────────────────────────────┐  │
-│  │  Model: llama3.2 (or mistral, phi3, gemma)          │  │
-│  │  Runs locally on machine (no API keys, no cloud)    │  │
-│  │  Inference time: 30-60 seconds per request          │  │
+│  │  Model: llama3.2 (or mistral, phi3, gemma)           │  │
+│  │  Runs locally on machine (no API keys, no cloud)     │  │
+│  │  Inference time: 30-60 seconds per request           │  │
 │  │  Port: localhost:11434                               │  │
 │  └──────────────────────────────────────────────────────┘  │
-│                                                               │
-└─────────────────────────────────────────────────────────────┘
+│                                                            │
+└────────────────────────────────────────────────────────────┘
 
 Data Flow:
 User inputs transcript → Frontend validates → Backend builds prompt → 
