@@ -1,5 +1,6 @@
 from services.ollama_service import OllamaService
 from services.json_parser import JSONParser
+from utils.response_cleaner import ResponseCleaner
 from prompts import get_analysis_prompt
 from models import AnalysisResponse, AnalysisRequest
 import logging
@@ -10,6 +11,7 @@ class AnalysisService:
     def __init__(self):
         self.ollama = OllamaService()
         self.parser = JSONParser()
+        self.cleaner = ResponseCleaner()
 
     def analyze_transcript(self, request: AnalysisRequest) -> AnalysisResponse:
         """Main analysis workflow"""
@@ -46,9 +48,14 @@ class AnalysisService:
         if not self.parser.validate_structure(analysis_data, required_fields):
             raise Exception("Response missing required fields")
 
+        # Clean response to fix malformed data
+        logger.info("Cleaning response...")
+        cleaned_data = self.cleaner.clean_full_response(analysis_data)
+
         # Convert to Pydantic model (validates schema)
         try:
-            response = AnalysisResponse(**analysis_data)
+            response = AnalysisResponse(**cleaned_data)
+            logger.info("Analysis complete and validated")
             return response
         except Exception as e:
             logger.error(f"Schema validation failed: {e}")

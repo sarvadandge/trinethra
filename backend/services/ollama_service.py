@@ -27,7 +27,9 @@ class OllamaService:
                 "model": self.model,
                 "prompt": prompt,
                 "stream": False,
-                "temperature": 0.3,  # Lower temperature for consistency
+                "temperature": 0.2,
+                "top_p": 0.9,
+                "top_k": 40,
             }
 
             response = requests.post(
